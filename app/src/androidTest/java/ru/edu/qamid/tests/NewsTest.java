@@ -147,4 +147,20 @@ public class NewsTest {
         controlPanelPage.clickDeleteNewsByTitle(editedTitle);
         controlPanelPage.checkNewsNotDisplayed(editedTitle);
     }
+    @Test
+    @Story("Тесты, выявляющие дефекты приложения")
+    @DisplayName("TC-29: Валидация при создании новости только из пробелов (выявление бага)")
+    @Description("Проверка, что приложение запрещает сохранять новость с заголовком и описанием из пробелов (падает из-за бага отсутствия trim-валидации)")
+    public void shouldNotCreateNewsWithOnlySpaces() {
+        mainPage.clickAllNewsButton();
+        newsPage.openControlPanel();
+        controlPanelPage.clickAddNewsButton();
+        controlPanelPage.selectCategory(TestData.CATEGORY_ANNOUNCEMENT);
+        controlPanelPage.enterTitle("     ");
+        controlPanelPage.selectCurrentPublishDate();
+        controlPanelPage.selectCurrentPublishTime();
+        controlPanelPage.enterDescription("     ");
+        controlPanelPage.clickSaveButton();
+        controlPanelPage.checkStillOnCreateEditScreen();
+    }
 }
